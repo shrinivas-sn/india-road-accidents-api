@@ -1,0 +1,186 @@
+{
+  "attribution": "Data: Ministry of Road Transport and Highways, Government of India, via data.gov.in, under the Government Open Data License - India.",
+  "source_url": "https://www.data.gov.in/ministrydepartment/Ministry%20of%20Road%20Transport%20and%20Highways",
+  "license": "Government Open Data License - India (GODL), https://www.data.gov.in/Godl",
+  "latest_fetched_at": "2026-12-19T00:00:00.000Z",
+  "counts": {
+    "states": 36,
+    "cities": 50,
+    "accidents": 222,
+    "national": 33,
+    "causes": 846,
+    "time-of-day": 666,
+    "months": 888,
+    "road-users": 518
+  },
+  "availability": {
+    "accidents": [
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024
+    ],
+    "national": [
+      1970,
+      1980,
+      1990,
+      1995,
+      1996,
+      1997,
+      1998,
+      1999,
+      2000,
+      2001,
+      2002,
+      2003,
+      2004,
+      2005,
+      2006,
+      2007,
+      2008,
+      2009,
+      2010,
+      2011,
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024
+    ],
+    "causes": {
+      "india": [
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "state": [
+        2022
+      ],
+      "city": [
+        2022,
+        2024
+      ]
+    },
+    "time-of-day": [
+      2022,
+      2024
+    ],
+    "months": [
+      2022,
+      2024
+    ],
+    "road-users": [
+      2022,
+      2024
+    ]
+  },
+  "sources": [
+    {
+      "id": "74624e5e-c174-4bfa-a25d-36ea3f580727",
+      "title": "State/UT-wise Number of Road Accidents in India from 2021 to 2024",
+      "updated": "2026-06-29T11:55:55Z"
+    },
+    {
+      "id": "339d86c9-a893-41fa-a4a3-d91954db9335",
+      "title": "State/UT-wise Details of Road Accidents in India from 2019 to 2022",
+      "updated": "2026-07-13T11:06:30Z"
+    },
+    {
+      "id": "c3af8cc2-5861-46fd-9a28-2e2075402ca6",
+      "title": "State/UT-wise Number of Persons Killed in Road Accidents in India from 2021 to 2024",
+      "updated": "2026-06-29T11:56:18Z"
+    },
+    {
+      "id": "901b281b-e46c-4f39-bd6a-dab7bab3cd5d",
+      "title": "State/UT-wise Details of Persons Killed in Road Accidents in India from 2019 to 2022",
+      "updated": "2026-07-13T11:07:38Z"
+    },
+    {
+      "id": "69e505c6-bcb4-40ac-b7f4-7f114ed3e586",
+      "title": "State/UT-wise Number of Persons Injured in Road Accidents in India from 2021 to 2024",
+      "updated": "2026-06-29T11:56:41Z"
+    },
+    {
+      "id": "30a0416f-4586-4277-b3b0-7961ab42bb6e",
+      "title": "State/UT-wise Details of Persons Injured in Road Accidents in India from 2019 to 2022",
+      "updated": "2026-07-13T11:06:53Z"
+    },
+    {
+      "id": "913fd0c6-35f2-43be-acee-9240f677226a",
+      "title": "State/UT-wise Number of Fatal Road Accidents from 2021 to 2024",
+      "updated": "2026-06-29T11:57:04Z"
+    },
+    {
+      "id": "0ee425a5-874d-432b-a7f0-e760dfb57eb7",
+      "title": "State/UT-wise Total Number of Fatal Road Accidents from 2019 to 2022",
+      "updated": "2026-07-13T11:08:01Z"
+    },
+    {
+      "id": "f30aa4cc-ddb4-4abf-bb2c-5399282b7c75",
+      "title": "State/UT-wise Total Number of Accidents, Persons Killed and Injured during 2022",
+      "updated": "2026-07-13T11:17:36Z"
+    },
+    {
+      "id": "8a001cde-58bc-4a28-80a0-c820d031ebf5",
+      "title": "State/UT-wise Number of Accidents, Persons Killed and Injured during 2024",
+      "updated": "2026-06-29T12:13:47Z"
+    },
+    {
+      "id": "d3615e1a-89fe-41a7-98a5-e8551a7e89c9",
+      "title": "State/UT-wise Number of Road Accidents as per the Time of Occurance during 2022",
+      "updated": "2026-07-13T11:16:51Z"
+    },
+    {
+      "id": "ecb10f27-f907-4606-a2b1-b794a008a75d",
+      "title": "State/UT-wise Road Accidents as per the Time of Occurrence during 2024",
+      "updated": "2026-06-29T12:14:09Z"
+    },
+    {
+      "id": "e0536c97-151d-42df-aa8d-ce48003686fe",
+      "title": "State/UT-wise Number of Accidents Classified According to Type of Traffic Violations during 2022",
+      "updated": "2026-07-13T11:19:53Z"
+    },
+    {
+      "id": "01be1cb1-da82-403e-ae88-6c8d19b127e5",
+      "title": "Million Plus City-wise Number of Accidents Classified According to Type of Traffic Violations in Million Plus Cities during 2022",
+      "updated": "2026-07-13T11:28:50Z"
+    },
+    {
+      "id": "7f52805f-cc13-4c44-a533-5979c3f6b15b",
+      "title": "Million Plus City-wise Accidents Classified According to Type of Traffic Rule Violations during 2024",
+      "updated": "2026-06-29T12:15:44Z"
+    },
+    {
+      "id": "b3876679-66c6-4fcc-a7fa-23fc127e9367",
+      "title": "State/UT-wise Number of Male and Female Persons Killed in Road Accidents of Road User during 2022",
+      "updated": "2026-07-13T11:22:06Z"
+    },
+    {
+      "id": "36e74fef-d8d6-4a29-aa29-6202b1968627",
+      "title": "State/UT-wise Male and Female Killed in Road Accidents in terms of Road User Categories during 2024",
+      "updated": "2026-06-29T12:06:58Z"
+    },
+    {
+      "id": "27e9ad91-94a7-4e52-a06b-9faaef3cbfba",
+      "title": "Category-wise Number of Road Accidents and Fatalities due to Traffic Rule Violations from 2020 to 2024",
+      "updated": "2026-10-14T20:09:26Z"
+    },
+    {
+      "id": "1414414c-bab9-4fbd-afdb-294ec5ad9b80",
+      "title": "Year-wise Details of Road Accidents, Persons Killed and Injured from 1970 to 2024",
+      "updated": "2026-06-29T11:55:31Z"
+    }
+  ]
+}
