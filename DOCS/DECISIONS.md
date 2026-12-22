@@ -29,3 +29,7 @@
 | npm audit, frontend | `npm audit --omit=dev` | 1 high (`react-router` 6), 1 moderate; only a breaking upgrade fixes them. The site passes no visitor input to redirects or link targets |
 
 The plan's `slop-prelint-gate` style tool screens idea text, not a portal, so it was not used.
+
+Full `npm audit` on the frontend also lists `vite` (critical) and `esbuild` (moderate). Both are build-time tools whose dev server does not run in production; upgrading `vite` 5 is a breaking change, left for the owner.
+
+Phone check, 22/12/2026: all 9 pages render at 360 px with no sideways scroll and no console errors (headless Chrome).
