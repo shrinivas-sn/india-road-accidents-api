@@ -1,5 +1,6 @@
-import React from 'react';
-import { Route, Routes } from 'react-router-dom';
+import React, { useEffect } from 'react';
+import { Route, Routes, useLocation } from 'react-router-dom';
+import { metaForPath } from './content/pageMeta';
 import ErrorBoundary from './components/ErrorBoundary';
 import Layout from './components/Layout';
 import HomePage from './pages/HomePage';
@@ -12,6 +13,12 @@ import AboutPage from './pages/AboutPage';
 import NotFoundPage from './pages/NotFoundPage';
 
 export default function AppContent() {
+  const { pathname } = useLocation();
+  // Keep the tab title right after in-app navigation.
+  useEffect(() => {
+    document.title = metaForPath(pathname).title;
+  }, [pathname]);
+
   return (
     <ErrorBoundary>
       <Layout>

@@ -6,7 +6,8 @@ const { guard, loadSource, toNumber } = require("./guard")
 const P = require("./places")
 
 const DATA_DIR = path.join(__dirname, "..", "data")
-const FETCHED_AT = "2026-12-19T00:00:00.000Z"
+// Written by fetch.js when it replaces the source tables.
+const FETCHED_AT = require("./fetched.json").fetched_at
 const ATTRIBUTION =
   "Data: Ministry of Road Transport and Highways, Government of India, via data.gov.in, under the Government Open Data License - India."
 

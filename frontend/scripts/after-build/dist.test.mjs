@@ -13,6 +13,8 @@ test('built dist contains prerendered routes, 404, GEO files, and OpenAPI spec',
     assert.ok(existsSync(join(DIST, rel)), `Missing dist/${rel}`);
   const openapi = JSON.parse(readFileSync(join(DIST, 'openapi.json'), 'utf8'));
   for (const path of ['/v1/accidents', '/v1/causes', '/v1/road-users']) assert.ok(openapi.paths[path], path);
+  const names = openapi.paths['/v1/accidents'].get.parameters.map((p) => p.name);
+  assert.deepEqual(names, ['state', 'year']);
   const home = readFileSync(join(DIST, 'index.html'), 'utf8');
   assert.ok(home.includes('177,175'));
   assert.ok(home.includes('Uttar Pradesh'));

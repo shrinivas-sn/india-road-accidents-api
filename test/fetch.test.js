@@ -67,3 +67,17 @@ test("unreachable is 4 in check mode and the key is never printed", async () => 
 test("no key is 2", async () => {
   assert.equal(await run(opts({ key: "", fetch: server(1000) })), 2)
 })
+
+test("check: a rejected key, withdrawn table or bad body fails; 5xx is only unreachable", async () => {
+  const check = (status, body) => run(opts({ fetch: async () => reply(status, body), check: true }))
+  for (const status of [401, 403, 404]) assert.equal(await check(status, {}), 1, `HTTP ${status}`)
+  assert.equal(await check(200, { message: "Key not authorised" }), 1)
+  for (const status of [429, 503]) assert.equal(await check(status, {}), 4, `HTTP ${status}`)
+})
+
+test("a refetch records its date", async () => {
+  const dir = emptyDir()
+  const stamp = path.join(emptyDir(), "fetched.json")
+  assert.equal(await run(opts({ fetch: server(1000), dir, stamp, now: () => new Date("2027-01-05T10:00:00Z") })), 0)
+  assert.deepEqual(JSON.parse(fs.readFileSync(stamp, "utf8")), { fetched_at: "2027-01-05T00:00:00.000Z" })
+})

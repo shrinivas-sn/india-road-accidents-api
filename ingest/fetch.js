@@ -1,6 +1,6 @@
 // Refetches the pinned tables from data.gov.in.
 //   node ingest/fetch.js          writes ingest/source/ only when every table passes the guard
-//   node ingest/fetch.js --check  writes nothing; 0 same, 3 changed, 4 source unreachable
+//   node ingest/fetch.js --check  writes nothing; 0 same, 3 changed, 4 source unreachable, 1 anything else
 // Needs DATA_GOV_API_KEY. The key is never printed.
 const fs = require("node:fs")
 const path = require("node:path")
@@ -8,16 +8,24 @@ const { isDeepStrictEqual } = require("node:util")
 const tables = require("./tables")
 const { guard, SOURCE_DIR } = require("./guard")
 
+const STAMP = path.join(__dirname, "fetched.json")
 const API = "https://api.data.gov.in/resource/"
 const pause = (ms) => new Promise((done) => setTimeout(done, ms))
 
 async function fetchPage(url, { fetch, wait }) {
   for (let attempt = 0; ; attempt++) {
+    // Only an outage is worth a quiet retry next month; a bad key or a removed table must fail.
+    let transient = true
     try {
       const res = await fetch(url, { signal: AbortSignal.timeout(60_000) })
+      transient = res.status === 429 || res.status >= 500
       if (!res.ok) throw new Error(`HTTP ${res.status}`)
-      return await res.json()
+      transient = false
+      const body = await res.json()
+      if (!Array.isArray(body.records)) throw new Error(`no records: ${body.message || body.error || "unknown reply"}`)
+      return body
     } catch (error) {
+      error.transient = transient
       if (attempt === 3) throw error
       await wait(30_000)
     }
@@ -35,7 +43,7 @@ async function fetchTable(id, { key, fetch = globalThis.fetch, wait = pause }) {
   }
 }
 
-async function run({ key, check = false, dir = SOURCE_DIR, fetch, wait, log = console.log }) {
+async function run({ key, check = false, dir = SOURCE_DIR, stamp = STAMP, now = () => new Date(), fetch, wait, log = console.log }) {
   if (!key) {
     log("DATA_GOV_API_KEY is not set.")
     return 2
@@ -47,8 +55,8 @@ async function run({ key, check = false, dir = SOURCE_DIR, fetch, wait, log = co
     try {
       fetched.push([spec, await fetchTable(spec.id, { key, fetch, wait })])
     } catch (error) {
-      log(`Source unreachable for ${spec.id}: ${safe(error)}`)
-      return check ? 4 : 1
+      log(`Fetch failed for ${spec.id}: ${safe(error)}`)
+      return check && error.transient ? 4 : 1
     }
   }
   if (check) {
@@ -67,6 +75,7 @@ async function run({ key, check = false, dir = SOURCE_DIR, fetch, wait, log = co
     return 1
   }
   for (const [spec, table] of fetched) fs.writeFileSync(path.join(dir, `${spec.id}.json`), JSON.stringify(table))
+  fs.writeFileSync(stamp, `${JSON.stringify({ fetched_at: `${now().toISOString().slice(0, 10)}T00:00:00.000Z` })}\n`)
   log(`Wrote ${fetched.length} tables.`)
   return 0
 }

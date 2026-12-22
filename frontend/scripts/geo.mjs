@@ -61,7 +61,14 @@ export function buildOpenApiSpec(siteUrl) {
     paths[openapiPath] = {
       get: {
         summary: ep.summary,
-        ...(pathParams.length ? { parameters: pathParams } : {}),
+        ...(pathParams.length || ep.params
+          ? {
+              parameters: [
+                ...pathParams,
+                ...(ep.params ?? []).map((name) => ({ name, in: 'query', required: false, schema: { type: 'string' } })),
+              ],
+            }
+          : {}),
         responses: {
           200: {
             description: 'Successful JSON envelope `{ success: true, data, meta }`',
