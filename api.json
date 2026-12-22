@@ -1,0 +1,29 @@
+{
+  "manifest_version": 1,
+  "slug": "india-road-accidents",
+  "name": "India Road Accidents API",
+  "one_liner": "Free, keyless REST API for road accidents, deaths and injuries in India by state, city, cause, month and time of day, from official MoRTH tables.",
+  "category": "Transportation",
+  "repo": null,
+  "source": {
+    "name": "Ministry of Road Transport and Highways via data.gov.in",
+    "url": "https://www.data.gov.in/ministrydepartment/Ministry%20of%20Road%20Transport%20and%20Highways",
+    "license": "Government Open Data License - India (GODL), https://www.data.gov.in/Godl"
+  },
+  "not_provided": [
+    "Live or single-accident records",
+    "District or police-station figures",
+    "State and city breakdowns for 2023",
+    "State causes after 2022",
+    "Any safety score or forecast"
+  ],
+  "stack": {
+    "runtime": "node22",
+    "backend": "express5",
+    "frontend": "react18-vite5",
+    "storage": "committed-json"
+  },
+  "deploy": { "portal_url": null, "api_base_url": null, "health_path": null, "warmup_path": null },
+  "routes": [],
+  "submission": { "terms": [], "targets": [] }
+}

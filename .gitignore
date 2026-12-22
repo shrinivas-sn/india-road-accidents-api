@@ -1,0 +1,10 @@
+.env
+.env.local
+node_modules/
+dist/
+build/
+.superpowers/
+.vercel
+data/raw/
+seo/
+frontend/dist-ssr/
