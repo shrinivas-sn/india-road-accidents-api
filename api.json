@@ -4,7 +4,7 @@
   "name": "India Road Accidents API",
   "one_liner": "Free, keyless REST API for road accidents, deaths and injuries in India by state, city, cause, month and time of day, from official MoRTH tables.",
   "category": "Transportation",
-  "repo": null,
+  "repo": "https://github.com/shrinivas-sn/india-road-accidents-api",
   "source": {
     "name": "Ministry of Road Transport and Highways via data.gov.in",
     "url": "https://www.data.gov.in/ministrydepartment/Ministry%20of%20Road%20Transport%20and%20Highways",
@@ -23,7 +23,96 @@
     "frontend": "react18-vite5",
     "storage": "committed-json"
   },
-  "deploy": { "portal_url": null, "api_base_url": null, "health_path": null, "warmup_path": null },
-  "routes": [],
-  "submission": { "terms": [], "targets": [] }
+  "deploy": {
+    "portal_url": "https://india-road-accidents-api.vercel.app",
+    "api_base_url": "https://india-road-accidents-api.vercel.app",
+    "health_path": "/health",
+    "warmup_path": "/v1/meta"
+  },
+  "routes": [
+    {
+      "path": "/",
+      "base": "portal",
+      "kind": "page"
+    },
+    {
+      "path": "/docs",
+      "base": "portal",
+      "kind": "page"
+    },
+    {
+      "path": "/playground",
+      "base": "portal",
+      "kind": "page"
+    },
+    {
+      "path": "/guides",
+      "base": "portal",
+      "kind": "page"
+    },
+    {
+      "path": "/status",
+      "base": "portal",
+      "kind": "page"
+    },
+    {
+      "path": "/about",
+      "base": "portal",
+      "kind": "page"
+    },
+    {
+      "path": "/v1/accidents?state=karnataka&year=2023",
+      "base": "api",
+      "kind": "api"
+    },
+    {
+      "path": "/v1/causes?city=bengaluru&year=2024",
+      "base": "api",
+      "kind": "api"
+    },
+    {
+      "path": "/v1/time-of-day?state=karnataka&year=2024",
+      "base": "api",
+      "kind": "api"
+    },
+    {
+      "path": "/v1/months?state=karnataka&year=2024&month=8",
+      "base": "api",
+      "kind": "api"
+    },
+    {
+      "path": "/v1/road-users?state=karnataka&year=2024",
+      "base": "api",
+      "kind": "api"
+    },
+    {
+      "path": "/v1/national?from=2015&to=2024",
+      "base": "api",
+      "kind": "api"
+    },
+    {
+      "path": "/v1/states",
+      "base": "api",
+      "kind": "api"
+    },
+    {
+      "path": "/v1/cities?state=karnataka",
+      "base": "api",
+      "kind": "api"
+    },
+    {
+      "path": "/v1/meta",
+      "base": "api",
+      "kind": "api"
+    },
+    {
+      "path": "/health",
+      "base": "api",
+      "kind": "api"
+    }
+  ],
+  "submission": {
+    "terms": [],
+    "targets": []
+  }
 }

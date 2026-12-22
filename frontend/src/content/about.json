@@ -1,0 +1,12 @@
+{
+  "summary": "Why the India Road Accidents API exists: MoRTH road accident tables as JSON, who built it, and how to report issues.",
+  "problem": "The Ministry of Road Transport and Highways publishes road accident figures on data.gov.in as separate raw tables behind an API key, each with its own ID and column names. Some tables titled as 2023 road accident data hold prison figures.",
+  "whyBuilt": "I built this API so that the official figures by state, city, cause, month and time of day can be read with one keyless request, after each table is checked against its totals.",
+  "audiences": [
+    "Road safety researchers and students",
+    "Journalists covering transport",
+    "Developers building civic dashboards"
+  ],
+  "howMade": "Tables from the Ministry of Road Transport and Highways, saved from data.gov.in, are checked for their columns, row counts and totals and converted to stored JSON. A monthly job reports changes at the source.",
+  "updated": "2026-12-22"
+}
