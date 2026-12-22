@@ -43,8 +43,7 @@ node ingest/build.js                # rebuild data/ from ingest/source/
 DATA_GOV_API_KEY=... node ingest/fetch.js --check   # compare with data.gov.in
 ```
 
-The monthly workflow needs the repository secret `DATA_GOV_API_KEY` (Settings, Secrets and variables, Actions).
-Until it is set, that job fails.
+The `check-source` workflow runs only when started by hand and needs the repository secret `DATA_GOV_API_KEY`.
 
 <!-- identity:start -->
 ## Built by

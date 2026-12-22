@@ -31,7 +31,7 @@ export default function StatusPage() {
         <h1>Dataset &amp; Service Status</h1>
         <p className="hero-lead">
           Yearly totals 2019 to 2024, national figures from 1970, and breakdowns for 2022 and 2024, served as stored
-          JSON. A monthly job checks data.gov.in for changes.
+          JSON. New years are added when the ministry publishes them.
         </p>
         <p className="about-updated">{`Last updated: ${DISPLAY_UPDATED}`}</p>
         <div className="status-actions">

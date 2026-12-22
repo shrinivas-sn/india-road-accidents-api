@@ -7,6 +7,6 @@
     "Journalists covering transport",
     "Developers building civic dashboards"
   ],
-  "howMade": "Tables from the Ministry of Road Transport and Highways, saved from data.gov.in, are checked for their columns, row counts and totals and converted to stored JSON. A monthly job reports changes at the source.",
+  "howMade": "Tables from the Ministry of Road Transport and Highways, saved from data.gov.in, are checked for their columns, row counts and totals and converted to stored JSON. New years are added after the ministry publishes them.",
   "updated": "2026-12-22"
 }
