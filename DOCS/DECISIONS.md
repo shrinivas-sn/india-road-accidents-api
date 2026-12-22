@@ -14,3 +14,18 @@
 - D12. `DOCS/STATUS.md` and `IDEA-LOG.md` are shared with the other live plans. This plan edits only its own row and its own status lines.
 
 
+
+## Quality gates, 22/12/2026
+
+| Gate | How | Result |
+|---|---|---|
+| Real data | `pipeline/build/real-data-gate.js` | PASS, 0 findings |
+| UI audit | `pipeline/checks/ui-audit.js` | PASS |
+| Visual slop | patterns of `_knowledge/slop-signatures.md` searched in `frontend/src` by hand; `no-ai-slop` skill workflow not run | one gap fixed (no focus style) |
+| Prose slop | `no-ai-slop-writing`, detect | no findings |
+| Security | manual read: parameters, error bodies, committed secrets; `security-review` skill not run | no findings |
+| Bug audit | author's own read of `backend/` and `ingest/`; no independent reviewer | no findings |
+| npm audit, root | `npm audit --omit=dev` | 0 vulnerabilities |
+| npm audit, frontend | `npm audit --omit=dev` | 1 high (`react-router` 6), 1 moderate; only a breaking upgrade fixes them. The site passes no visitor input to redirects or link targets |
+
+The plan's `slop-prelint-gate` style tool screens idea text, not a portal, so it was not used.

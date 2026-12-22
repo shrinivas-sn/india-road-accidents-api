@@ -47,3 +47,15 @@ columns. No table is used because of its title: `ingest/guard.js` checks columns
 | `36e74fef-d8d6-4a29-aa29-6202b1968627` | State/UT-wise Male and Female Killed in Road Accidents in terms of Road User Categories during 2024 | 2026-06-29T12:06:58Z | 37 | `5e5ded9aa4593620515a67060e9f01a6ea42bb5083b0aaaef1552ab37c8e11a6` |
 | `27e9ad91-94a7-4e52-a06b-9faaef3cbfba` | Category-wise Number of Road Accidents and Fatalities due to Traffic Rule Violations from 2020 to 2024 | 2026-10-14T20:09:26Z | 7 | `4d21e099d16d6d3a24fa18416031414f5e963842e26d5fb62f9dc5ee0a541627` |
 | `1414414c-bab9-4fbd-afdb-294ec5ad9b80` | Year-wise Details of Road Accidents, Persons Killed and Injured from 1970 to 2024 | 2026-06-29T11:55:31Z | 34 | `0da26e4d3242ef3eea0a4612cf310e13ebe7453968466d290c6f62b305d6fe10` |
+
+## Spot check of the running API, 22/12/2026
+
+Values no test covers, read from the API and then from the saved source file. All five match.
+
+| Value | API | Source table |
+|---|---|---|
+| Chennai 2022, mobile phone use: accidents, killed | 0, 0 | `01be1cb1`: 0, 0 |
+| Goa May 2022: accidents, killed, total injured | 323, 36, 94 | `f30aa4cc`: 323, 36, 94 |
+| Bihar 2022, 00-03 hours: accidents | 433 | `d3615e1a`: 433 |
+| Kerala 2024, buses: male, female, total | 27, 19, 46 | `36e74fef`: 27, 19, 46 |
+| India 1995: accidents, killed, injured | 351999, 70781, 323200 | `1414414c`: 351999, 70781, 323200 |

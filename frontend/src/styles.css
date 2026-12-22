@@ -654,3 +654,8 @@ tr.total-row td {
     padding: 16px;
   }
 }
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
