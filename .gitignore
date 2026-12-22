@@ -8,3 +8,5 @@ build/
 data/raw/
 seo/
 frontend/dist-ssr/
+.env*
+!.env.example
