@@ -54,7 +54,7 @@ function createApp(options = {}) {
           standardHeaders: false,
           legacyHeaders: false,
           handler: (req, res) =>
-            res.status(429).json({
+            res.set('Retry-After', String(Math.ceil((req.rateLimit.resetTime - Date.now()) / 1000))).status(429).json({
               success: false,
               error: {
                 code: 'RATE_LIMITED',
@@ -126,7 +126,7 @@ function createApp(options = {}) {
     months: service.months,
     'road-users': service.roadUsers,
   };
-  const cached = (res) => res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=3600');
+  const cached = (res) => res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=86400, stale-while-revalidate=604800, stale-if-error=604800');
   for (const [name, find] of Object.entries(routes)) {
     v1.get(`/${name}`, (req, res) => {
       const { rows, meta: filters } = find(req.query);
