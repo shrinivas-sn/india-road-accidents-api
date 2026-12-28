@@ -49,5 +49,5 @@ The `check-source` workflow runs only when started by hand and needs the reposit
 ## Built by
 
 Built and maintained by [Shrinivas Nemagoudar](https://www.shrinivasn.com/) ([GitHub](https://github.com/shrinivas-sn)). Why this API exists, and how to report a bug, a data error or a feature request: [About page](https://india-road-accidents-api.vercel.app/about).
-More free India data APIs by Shrinivas Nemagoudar: [25 more on the About page](https://india-road-accidents-api.vercel.app/about#more-apis).
+More free India data APIs by Shrinivas Nemagoudar: [37 more on the About page](https://india-road-accidents-api.vercel.app/about#more-apis).
 <!-- identity:end -->

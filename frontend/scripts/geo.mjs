@@ -1,3 +1,4 @@
+import { withMoreApis } from './more-apis.mjs';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -11,7 +12,11 @@ const MANIFEST = JSON.parse(readFileSync(join(CONTENT_DIR, '..', '..', '..', 'ap
 // The date the served data was saved, so the sitemap never carries an old fixed date.
 const DATA_DATE = JSON.parse(readFileSync(join(CONTENT_DIR, '..', '..', '..', 'data', 'meta.json'), 'utf8')).latest_fetched_at.slice(0, 10);
 
-export function buildLlmsTxt(siteUrl) {
+export function buildLlmsTxt(...args) {
+  return withMoreApis(baseLlmsTxt(...args));
+}
+
+function baseLlmsTxt(siteUrl) {
   const lines = [
     `# ${SITE_NAME}`,
     '',
